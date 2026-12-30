@@ -1,4 +1,4 @@
-# Star-Finder 0.2.1
+# Star-Finder 26.0.0
 
 Not compiled. Open StarFinder.xcodeproj in Xcode 26, choose your team under
 Signing & Capabilities, run Product > Clean Build Folder, then Run.
@@ -8,7 +8,7 @@ The folder docs contains start, support and privacy pages. Replace [YOUR NAME],
 [YOUR POSTAL ADDRESS] and [YOUR EMAIL], then in the GitHub repository set
 Settings > Pages > Deploy from a branch > main, folder /docs.
 
-## Changes in 0.2.1
+## Changes in 26.0.0
 - App name shown as Star-Finder, bundle ID eu.hansolo.starfinder.
 
 ## Changes since 0.1.0 (RawImporter)
