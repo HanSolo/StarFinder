@@ -63,6 +63,11 @@ final class PaneModel {
         return shown.filter { (shot: PhotoShot) -> Bool in selection.contains(shot.id) }
     }
 
+    /// The selected folders and shots that are currently shown.
+    var selectedItems: [PaneItem] {
+        items.filter { (item: PaneItem) -> Bool in selection.contains(item.id) }
+    }
+
     var focusedShot: PhotoShot? {
         visibleShots.first { (shot: PhotoShot) -> Bool in selection.contains(shot.id) }
     }

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024"><defs>
+<linearGradient id="night" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#33427a"/><stop offset="1" stop-color="#0d1126"/></linearGradient>
+<linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe27a"/><stop offset="1" stop-color="#ffa319"/></linearGradient>
+<linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="0.22"/><stop offset="1" stop-color="#ffffff" stop-opacity="0.08"/></linearGradient>
+</defs><polygon points="512.0,295.0 574.2,444.4 735.5,457.4 612.6,562.7 650.1,720.1 512.0,635.8 373.9,720.1 411.4,562.7 288.5,457.4 449.8,444.4" fill="url(#gold)" stroke="url(#gold)" stroke-width="24" stroke-linejoin="round"/></svg>

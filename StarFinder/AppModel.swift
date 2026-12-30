@@ -11,6 +11,9 @@ final class AppModel {
     var progress   : CopyProgress?
     var report     : CopyReport?
     var errorText  : String?
+    /// Waiting for the person to confirm.
+    var pendingTrash : TrashRequest?
+    private(set) var isTrashing : Bool = false
 
     private var copyTask : Task<Void, Never>?
     private var restored : Bool = false
@@ -72,11 +75,55 @@ final class AppModel {
         }
     }
 
+    // MARK: - Trash
+
+    /// Only selected items can be trashed, never "everything shown".
+    func canTrash(from side: PaneSide) -> Bool {
+        let source: PaneModel = pane(side)
+        return !isCopying && !isTrashing && !source.loading && !source.selectedItems.isEmpty
+    }
+
+    func requestTrash(from side: PaneSide) {
+        guard canTrash(from: side) else { return }
+        activeSide = side
+        let request: TrashRequest = TrashRequest(side: side, items: pane(side).selectedItems)
+        if request.urls.contains(where: { (url: URL) -> Bool in Trash.isOnCameraCard(url) }) {
+            errorText = "Photos on a camera card (DCIM) can't be moved to the Trash in Star-Finder."
+            return
+        }
+        errorText    = nil
+        pendingTrash = request
+    }
+
+    func moveToTrash(_ request: TrashRequest) {
+        guard !isCopying && !isTrashing else { return }
+        isTrashing = true
+        report     = nil
+        let urls: [URL] = request.urls
+        Task { [weak self] in
+            let failures: [String] = await Task.detached(priority: .userInitiated) {
+                Trash.move(urls)
+            }.value
+            self?.isTrashing = false
+            if !failures.isEmpty {
+                self?.errorText = "Not moved to the Trash:\n" + failures.prefix(10).joined(separator: "\n")
+            }
+            self?.reloadPanes()
+        }
+    }
+
+    private func reloadPanes() {
+        for pane in [left, right] {
+            guard let folder: URL = pane.folder else { continue }
+            if FileManager.default.fileExists(atPath: folder.path) { pane.reload() } else { pane.clear() }
+        }
+    }
+
     // MARK: - Copy
 
     func canCopy(from side: PaneSide) -> Bool {
         let source: PaneModel = pane(side)
-        return !isCopying && !source.loading && !source.reading && !source.toCopy.isEmpty
+        return !isCopying && !isTrashing && !source.loading && !source.reading && !source.toCopy.isEmpty
             && pane(side.other).folder != nil
     }
 

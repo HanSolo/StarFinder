@@ -9,6 +9,9 @@ The folder docs contains start, support and privacy pages. Replace [YOUR NAME],
 Settings > Pages > Deploy from a branch > main, folder /docs.
 
 ## Changes in 26.0.0
+- App icon (viewfinder with star).
+- Move to Trash for the selection (Cmd-Delete, button, context menu), with confirmation.
+  Blocked for DCIM folders on removable or external drives.
 - App name shown as Star-Finder, bundle ID eu.hansolo.starfinder.
 
 ## Changes since 0.1.0 (RawImporter)
@@ -23,7 +26,7 @@ Settings > Pages > Deploy from a branch > main, folder /docs.
 - "Subfolders by date" and checksum verification work as before.
 
 ## Not included
-Move and delete (the app never removes files), copying whole folders (only photos),
+Move, permanent delete, copying whole folders (only photos),
 non-photo files, sorting by column, resizing thumbnails, import log.
 
 ## Please test

@@ -29,11 +29,39 @@ struct ContentView: View {
             }
         }
         .onAppear { model.restore() }
+        .alert("Move to Trash?", isPresented: trashAsked, presenting: model.pendingTrash) { (request: TrashRequest) in
+            Button("Move to Trash", role: .destructive) { model.moveToTrash(request) }
+            Button("Cancel", role: .cancel) {}
+        } message: { (request: TrashRequest) in
+            Text(trashMessage(request))
+        }
         .onReceive(NSWorkspace.shared.notificationCenter.publisher(for: NSWorkspace.didMountNotification)) { (_: Notification) in
             model.volumesChanged()
         }
         .onReceive(NSWorkspace.shared.notificationCenter.publisher(for: NSWorkspace.didUnmountNotification)) { (_: Notification) in
             model.volumesChanged()
         }
+    }
+
+    private var trashAsked: Binding<Bool> {
+        Binding<Bool>(get: { () -> Bool in model.pendingTrash != nil },
+                      set: { (shown: Bool) in if !shown { model.pendingTrash = nil } })
+    }
+
+    private func trashMessage(_ request: TrashRequest) -> String {
+        let folder: String = model.pane(request.side).folder?.path ?? ""
+        var lines: [String] = []
+        if request.shotCount > 0 {
+            let files: Int = request.urls.count - request.folderCount
+            lines.append("Photos: \(request.shotCount) (\(files) files, including RAW, JPEG and XMP)")
+        }
+        if request.folderCount > 0 {
+            lines.append("Folders: \(request.folderCount), with everything inside, also files that are not shown")
+        }
+        lines.append("From: \(folder)")
+        if let first: URL = request.urls.first, Trash.isExternal(first) {
+            lines.append("This is an external or removable drive.")
+        }
+        return lines.joined(separator: "\n")
     }
 }

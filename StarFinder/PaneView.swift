@@ -168,6 +168,12 @@ struct PaneView: View {
                 NSWorkspace.shared.activateFileViewerSelecting(Array(ids))
             }
             .disabled(ids.isEmpty)
+            Divider()
+            Button("Move to Trash", role: .destructive) {
+                pane.selection = ids
+                model.requestTrash(from: pane.side)
+            }
+            .disabled(ids.isEmpty)
         } primaryAction: { (ids: Set<URL>) in
             if ids.count == 1, let url: URL = ids.first, pane.folders.contains(url) {
                 model.open(url, in: pane.side)
@@ -183,6 +189,12 @@ struct PaneView: View {
                     cell(item)
                         .onTapGesture { tap(item) }
                         .onDrag { () -> NSItemProvider in dragProvider(for: item) ?? NSItemProvider() }
+                        .contextMenu {
+                            Button("Move to Trash", role: .destructive) {
+                                if !pane.selection.contains(item.id) { pane.selection = [item.id] }
+                                model.requestTrash(from: pane.side)
+                            }
+                        }
                 }
             }
             .padding(8)

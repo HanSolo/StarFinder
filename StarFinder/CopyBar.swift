@@ -44,6 +44,10 @@ struct CopyBar: View {
                 .disabled(!model.canCopy(from: side))
                 .help("F5")
             Spacer()
+            Button("Move to Trash", systemImage: "trash") { model.requestTrash(from: side) }
+                .keyboardShortcut(.delete, modifiers: .command)
+                .disabled(!model.canTrash(from: side))
+                .help("Command-Delete")
         }
     }
 }
